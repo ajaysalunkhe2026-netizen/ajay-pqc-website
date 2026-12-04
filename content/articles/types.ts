@@ -1,0 +1,2 @@
+export type ArticleSection = { heading: string; paragraphs: string[]; code?: string; bullets?: string[] };
+export type Article = { slug: string; title: string; description: string; category: "Protocol Evidence" | "PKI & Signatures" | "Inventory & CBOM" | "Lab Tools"; readingTime: string; evidence: string[]; summary: string; sections: ArticleSection[] };

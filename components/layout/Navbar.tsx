@@ -47,6 +47,7 @@ export function Navbar() {
           ))}
         </div>
         <div className="hidden md:flex xl:hidden items-center gap-3 text-[12px] text-muted">
+          <Link href="/approach" className="hover:text-dark">Approach</Link>
           <Link href="/insights" className="hover:text-dark">Insights</Link>
           <Link href="/articles" className="text-primary font-semibold">Articles</Link>
           <Link href="/framework" className="hover:text-dark">Framework</Link>

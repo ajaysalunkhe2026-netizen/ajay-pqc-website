@@ -312,8 +312,15 @@ tls.handshake.type == 1
 # ClientHello with a pre_shared_key extension (type 41)
 tls.handshake.type == 1 && tls.handshake.extension.type == 41
 
+# ClientHello advertising psk_key_exchange_modes (type 45)
+tls.handshake.type == 1 && tls.handshake.extension.type == 45
+
 # ClientHello carrying a key_share extension (type 51)
 tls.handshake.type == 1 && tls.handshake.extension.type == 51
+
+# ClientHello hybrid share group
+tls.handshake.type == 1 &&
+  tls.handshake.extensions_key_share_group == 0x11ec
 
 # ServerHello selecting a PSK (pre_shared_key, type 41)
 tls.handshake.type == 2 && tls.handshake.extension.type == 41

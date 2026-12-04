@@ -50,6 +50,7 @@ export function Navbar() {
           <Link href="/approach" className="hover:text-dark">Approach</Link>
           <Link href="/insights" className="hover:text-dark">Insights</Link>
           <Link href="/articles" className="text-primary font-semibold">Articles</Link>
+          <Link href="/about" className="hover:text-dark">About</Link>
           <Link href="/framework" className="hover:text-dark">Framework</Link>
           <Link href="/tools" className="hover:text-dark">Tools</Link>
           <Link href="/pqc-migration" className="text-blue-600 font-semibold">PQC Hub</Link>

@@ -19,10 +19,20 @@ const insights = [
 const articles = [
   "/articles",
   "/articles/tls-13-session-resumption-pqc-measurement",
+  "/articles/tls-13-hybrid-negotiation-traps",
+  "/articles/x25519mlkem768-silent-classical-fallback",
+  "/articles/pqc-mtu-fragmentation-limits",
+  "/articles/cryptographic-algorithm-retirement-policy",
+  "/articles/pqc-migration-readiness-tool",
+  "/articles/cyclonedx-cbom-generator-compliance",
+  "/articles/practical-pqc-migration-architecture",
+  "/articles/nist-fips-203-ml-kem-migration",
+  "/articles/fips-204-ml-dsa-pki-migration",
+  "/articles/post-quantum-cryptography-inventory-gaps",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/about", "/approach", "/work", "/projects", "/contact", ...insights, ...articles].map((path) => ({
+  return ["/", "/about", "/approach", "/work", "/projects", "/contact", "/tools", "/pqc-migration", ...insights, ...articles].map((path) => ({
     url: base + path,
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority: path === "/" ? 1 : path.startsWith("/articles/") ? 0.85 : path.startsWith("/insights/") ? 0.7 : 0.6,

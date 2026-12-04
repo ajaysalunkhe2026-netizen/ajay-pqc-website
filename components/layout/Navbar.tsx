@@ -22,6 +22,7 @@ export function Navbar() {
     { href: "/projects", label: "Projects", active: true },
     { href: "/approach", label: "Approach" },
     { href: "/insights", label: "Insights" },
+    { href: "/articles", label: "Articles" },
     { href: "/about", label: "About" },
     { href: "/framework", label: "Framework" },
     { href: "/tools", label: "Tools" },
@@ -45,9 +46,11 @@ export function Navbar() {
             </Link>
           ))}
         </div>
-        <div className="hidden md:flex xl:hidden items-center gap-5 text-[14px] text-muted">
-          <Link href="/projects" className="text-primary font-semibold">Projects</Link>
+        <div className="hidden md:flex xl:hidden items-center gap-3 text-[12px] text-muted">
           <Link href="/insights" className="hover:text-dark">Insights</Link>
+          <Link href="/articles" className="text-primary font-semibold">Articles</Link>
+          <Link href="/framework" className="hover:text-dark">Framework</Link>
+          <Link href="/tools" className="hover:text-dark">Tools</Link>
           <Link href="/pqc-migration" className="text-blue-600 font-semibold">PQC Hub</Link>
           <Link href="/contribute" className="text-primary font-semibold">Contribute</Link>
         </div>
@@ -59,7 +62,7 @@ export function Navbar() {
       {isOpen && (
         <div className="md:hidden border-t border-border bg-white">
           <div className="px-5 py-4 space-y-4 text-[15px]">
-            {links.map((link) => <Link key={link.href} href={link.href} className={link.contribute ? "block text-primary font-semibold" : "block text-muted hover:text-dark transition"} onClick={() => setIsOpen(false)}>{link.label}</Link>)}
+            {links.map((link) => <Link key={link.href} href={link.href} className={link.contribute ? "block text-primary font-semibold" : link.href === "/articles" ? "block text-primary font-semibold" : "block text-muted hover:text-dark transition"} onClick={() => setIsOpen(false)}>{link.label}</Link>)}
             <Link href="/contact" className="inline-flex mt-2 px-5 py-2.5 rounded-lg bg-primary text-white text-[15px] font-medium" onClick={() => setIsOpen(false)}>Get in Touch</Link>
           </div>
         </div>

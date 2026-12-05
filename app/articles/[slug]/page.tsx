@@ -12,8 +12,9 @@ import { article as a7 } from "@/content/articles/practical-pqc-migration-archit
 import { article as a8 } from "@/content/articles/nist-fips-203-ml-kem-migration";
 import { article as a9 } from "@/content/articles/fips-204-ml-dsa-pki-migration";
 import { article as a10 } from "@/content/articles/post-quantum-cryptography-inventory-gaps";
+import { article as a11 } from "@/content/articles/self-hosted-hybrid-tls-nginx-apache";
 
-const articles: Article[] = [a1,a2,a3,a4,a5,a6,a7,a8,a9,a10];
+const articles: Article[] = [a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11];
 const bySlug = new Map(articles.map((article) => [article.slug, article]));
 
 export function generateStaticParams() {

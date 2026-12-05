@@ -29,6 +29,7 @@ const articles = [
   "/articles/nist-fips-203-ml-kem-migration",
   "/articles/fips-204-ml-dsa-pki-migration",
   "/articles/post-quantum-cryptography-inventory-gaps",
+  "/articles/self-hosted-hybrid-tls-nginx-apache",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -81,14 +81,13 @@ export const article: Article = {
       paragraphs: [
         "Apache mod_ssl also depends on its actual OpenSSL implementation. Inspect the Apache build, loaded SSL module, and linked libraries:"
       ],
-      code: "apachectl -V\napachectl -M | grep ssl\nldd \"$(command -v apache2)\" | grep -E 'libssl|libcrypto'\n# On httpd-based distributions, inspect httpd instead.",
       bullets: [
         "Search for explicit group restrictions with: sudo grep -RniE 'SSLOpenSSLConfCmd +(Groups|Curves)|SSLECDHCurve' /etc/apache2 /etc/httpd /usr/local/apache2/conf 2>/dev/null",
         "On a compatible OpenSSL 3.5+ implementation, use SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:prime256v1:secp384r1.",
         "Validate with apachectl configtest, then reload apache2 or httpd according to the distribution.",
         "If there is no explicit restriction, inspect OpenSSL defaults before adding another directive. Exact support depends on the OpenSSL version used by mod_ssl."
       ],
-      code: "<VirtualHost *:443>\n    ServerName example.com\n    SSLEngine on\n    SSLProtocol -all +TLSv1.2 +TLSv1.3\n    SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:prime256v1:secp384r1\n    SSLCertificateFile /etc/ssl/certs/example.crt\n    SSLCertificateKeyFile /etc/ssl/private/example.key\n</VirtualHost>"
+      code: "apachectl -V\napachectl -M | grep ssl\nldd \"$(command -v apache2)\" | grep -E 'libssl|libcrypto'\n# On httpd-based distributions, inspect httpd instead.\n\n<VirtualHost *:443>\n    ServerName example.com\n    SSLEngine on\n    SSLProtocol -all +TLSv1.2 +TLSv1.3\n    SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519:prime256v1:secp384r1\n    SSLCertificateFile /etc/ssl/certs/example.crt\n    SSLCertificateKeyFile /etc/ssl/private/example.key\n</VirtualHost>"
     },
     {
       heading: "Network side effects and operational telemetry",

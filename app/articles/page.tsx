@@ -12,10 +12,11 @@ import { article as a7 } from "@/content/articles/practical-pqc-migration-archit
 import { article as a8 } from "@/content/articles/nist-fips-203-ml-kem-migration";
 import { article as a9 } from "@/content/articles/fips-204-ml-dsa-pki-migration";
 import { article as a10 } from "@/content/articles/post-quantum-cryptography-inventory-gaps";
-const articles: Article[] = [a1,a2,a3,a4,a5,a6,a7,a8,a9,a10];
+import { article as a11 } from "@/content/articles/self-hosted-hybrid-tls-nginx-apache";
+const articles: Article[] = [a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11];
 export const metadata: Metadata = {
  title:"Articles | Practical PQC Migration Architecture",
- description:"Ten technical references on TLS 1.3 hybrid negotiation, PQC wire measurement, ML-KEM, ML-DSA, PKI migration, cryptographic inventory, and CBOM evidence.",
+ description:"Eleven technical references on TLS 1.3 hybrid negotiation, self-hosted TLS, PQC wire measurement, ML-KEM, ML-DSA, PKI migration, cryptographic inventory, and CBOM evidence.",
  alternates:{canonical:"/articles"},
  openGraph:{title:"Articles | Ajay Salunkhe",description:"Independent technical references grounded in specifications, measurement, and operational constraints.",url:"https://www.ajaysalunkhe.com/articles",siteName:"Ajay Salunkhe",type:"website",images:[{url:"https://www.ajaysalunkhe.com/pqc-social-card.png",width:1200,height:630,alt:"Practical PQC migration architecture notes"}]},
 };
@@ -26,7 +27,7 @@ export default function ArticlesPage() {
    <h1 className="mb-6 text-4xl font-semibold tracking-tight text-dark md:text-6xl">Engineering notes, with evidence.</h1>
    <p className="text-xl leading-relaxed text-slate-600 md:text-2xl">Long-form technical references on post-quantum migration, protocol behavior, cryptographic inventory, PKI, and operational constraints.</p>
    <p className="mt-5 max-w-3xl text-base leading-7 text-slate-500">Independent lab and system-architecture perspective. Findings are separated into measured observations, specification-derived facts, and illustrative examples. Capability ≠ Config ≠ Selected Group. A label is not a measurement.</p>
-   <div className="mt-7 flex flex-wrap gap-3 text-xs text-slate-500"><span className="rounded-full border border-border bg-white px-3 py-2">10 new technical references</span><span className="rounded-full border border-border bg-white px-3 py-2">Track A · Key agreement</span><span className="rounded-full border border-border bg-white px-3 py-2">Track B · PKI & signatures</span></div>
+   <div className="mt-7 flex flex-wrap gap-3 text-xs text-slate-500"><span className="rounded-full border border-border bg-white px-3 py-2">11 technical references</span><span className="rounded-full border border-border bg-white px-3 py-2">Track A · Key agreement</span><span className="rounded-full border border-border bg-white px-3 py-2">Track B · PKI & signatures</span></div>
   </header>
   <ArticlesIndex articles={articles}/>
   <section className="mt-14 border-t border-border pt-8">

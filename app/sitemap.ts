@@ -33,7 +33,7 @@ const articles = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", "/about", "/approach", "/work", "/projects", "/contact", "/tools", "/pqc-migration", ...insights, ...articles].map((path) => ({
+  return ["/", "/about", "/approach", "/work", "/projects", "/contact", "/tools", "/tools/pqc-readiness-tool", "/framework", "/contribute", "/pqc-migration", "/insights/tls13-hybrid-kex-measurement", ...insights, ...articles].filter((path, index, all) => all.indexOf(path) === index).map((path) => ({
     url: base + path,
     changeFrequency: path === "/" ? "weekly" : "monthly",
     priority: path === "/" ? 1 : path.startsWith("/articles/") ? 0.85 : path.startsWith("/insights/") ? 0.7 : 0.6,

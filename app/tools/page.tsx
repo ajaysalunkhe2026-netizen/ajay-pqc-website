@@ -1,4 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Practical PQC Migration Tools",
+  description:
+    "Practical tools for post-quantum cryptography migration readiness, cryptographic inventory, and clear next steps.",
+  alternates: {
+    canonical: "/tools",
+  },
+};
 
 export default function ToolsPage() {
   return (
@@ -29,12 +39,14 @@ export default function ToolsPage() {
           </p>
 
           <div className="flex flex-wrap gap-5">
-            <Link
-              href="/tools/pqc-readiness-tool"
+            <a
+              href="https://pqc-readiness-tool.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-primary text-[15px] font-medium hover:underline"
             >
-              View tool →
-            </Link>
+              View tool ↗
+            </a>
             <Link
               href="/tools/pqc-readiness-tool#info"
               className="text-muted text-[15px] font-medium hover:text-dark transition"

@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Crypto Agility Readiness Framework | Ajay Salunkhe",
   description:
     "Reference architecture for crypto agility and PQC migration readiness — inventory first, measurement over labels, KEM path vs signature track.",
+  alternates: {
+    canonical: "/framework",
+  },
 };
 
 export default function FrameworkPage() {

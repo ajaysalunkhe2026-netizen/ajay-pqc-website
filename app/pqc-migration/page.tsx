@@ -106,10 +106,10 @@ export default function PQCMigrationPage() {
               },
               {
                 '@type': 'Question',
-                name: 'How does client-side CBOM generation work?',
+                name: 'What does the experimental JSON export contain?',
                 acceptedAnswer: {
                   '@type': 'Answer',
-                  text: 'This un-gated platform performs browser-based cryptographic asset inventory analysis and exports a machine-readable CycloneDX v1.5 compliant Cryptographic Bill of Materials (CBOM) JSON instantly.'
+                  text: 'This page exports a small experimental JSON summary of selected algorithm parameters and assessment notes. The export is not validated against the CycloneDX CBOM schema and must not be represented as a compliant CBOM without schema validation.'
                 }
               }
             ]
@@ -132,7 +132,7 @@ export default function PQCMigrationPage() {
 
         {/* Category 1 */}
         <button onClick={() => toggleAccordion(0)} style={{ background: '#21262d', color: '#c9d1d9', cursor: 'pointer', padding: '14px', width: '100%', textAlign: 'left', border: '1px solid #30363d', borderRadius: '6px', fontSize: '15px', fontWeight: 'bold', display: 'flex', justifyContent: 'space-between' }}>
-          <span>1. PQC Migration Made Easy: Live DOM Assessment</span>
+          <span>1. PQC Algorithm Parameter Reference</span>
           <span>{openAccordion === 0 ? '-' : '+'}</span>
         </button>
         {openAccordion === 0 && (
@@ -187,7 +187,7 @@ export default function PQCMigrationPage() {
             <p style={{ fontSize: '12px', color: '#8b949e', marginBottom: '10px' }}>Exports the selected reference inputs as experimental JSON. Validate the file against the current CycloneDX CBOM schema before using it for compliance or audit purposes.</p>
             {report ? (
               <button onClick={downloadCBOM} style={{ width: '100%', padding: '10px', background: '#1f6feb', color: 'white', fontWeight: 'bold', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
-                Download CycloneDX CBOM v1.5 JSON
+                Download Experimental JSON Summary
               </button>
             ) : (
               <p style={{ color: '#8b949e', fontSize: '12px' }}>Please run an assessment first to enable download.</p>

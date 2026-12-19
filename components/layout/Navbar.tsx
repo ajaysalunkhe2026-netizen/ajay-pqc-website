@@ -18,7 +18,6 @@ function AlgorithmPathMark() {
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const links = [
-    { href: "/welcome-shraddha", label: "Welcome Shraddha", contribute: true },
     { href: "/work", label: "Work" },
     { href: "/projects", label: "Projects", active: true },
     { href: "/approach", label: "Approach" },
@@ -57,7 +56,6 @@ export function Navbar() {
           <Link href="/pqc-migration" className="text-blue-600 font-semibold">PQC Hub</Link>
           <Link href="/contribute" className="text-primary font-semibold">Contribute</Link>
         </div>
-        <Link href="/welcome-shraddha" className="ml-auto mr-2 inline-flex shrink-0 items-center rounded-lg border border-[#b9d8d1] bg-[#eff8f5] px-3 py-2 text-[11px] sm:text-xs font-semibold text-[#176d60] hover:bg-[#dff1eb] transition"><span className="sm:hidden">Welcome</span><span className="hidden sm:inline">Welcome Shraddha</span></Link>
         <Link href="/contact" className="hidden sm:inline-flex px-5 py-2.5 rounded-lg bg-primary text-white text-[15px] font-medium hover:bg-primary-hover transition">Get in Touch</Link>
         <button className="md:hidden p-2 text-dark" onClick={() => setIsOpen(!isOpen)} aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen}>
           {isOpen ? <X size={22} /> : <Menu size={22} />}

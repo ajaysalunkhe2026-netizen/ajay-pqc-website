@@ -1,4 +1,16 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "PQC Migration Readiness Tool",
+  description: "A practical self-assessment and cryptographic inventory tool for organizations planning post-quantum cryptography migration.",
+  alternates: { canonical: "/tools/pqc-readiness-tool" },
+  openGraph: {
+    title: "PQC Migration Readiness Tool | Ajay Salunkhe",
+    description: "A practical self-assessment and cryptographic inventory tool for PQC migration planning.",
+    url: "https://www.ajaysalunkhe.com/tools/pqc-readiness-tool",
+  },
+};
 
 export default function PqcReadinessToolPage() {
   return (

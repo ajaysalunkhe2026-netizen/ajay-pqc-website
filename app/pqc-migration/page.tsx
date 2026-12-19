@@ -33,23 +33,19 @@ export default function PQCMigrationPage() {
       pubKeySize = 1216;
     }
 
-    const estimatedOverhead = pubKeySize + sigSize + 256;
-    const isFragmented = estimatedOverhead > mtu - 40;
-
+    // These are standardized algorithm parameter sizes, not a complete TLS
+    // handshake or packet-size estimate. Do not infer fragmentation from them.
     const res = {
       timestamp: new Date().toISOString(),
       targetAlgorithm: algo,
       primitive: primitiveType,
-      publicKeyBytes: pubKeySize,
-      signatureBytes: sigSize,
-      estimatedHandshakeOverheadBytes: estimatedOverhead,
-      networkMtuLimit: mtu,
-      riskStatus: isFragmented
-        ? 'CRITICAL: IP Fragmentation / PMTUD Blackhole Risk Detected due to large Post-Quantum payload'
-        : 'OPTIMAL: Fits within standard transport window limits',
-      recommendedRemediation: isFragmented
-        ? 'Implement TCP MSS clamping on load balancers, tune QUIC datagram probe sizes, and evaluate certificate chain offloading.'
-        : 'No transport fragmentation remediation required for current threshold.',
+      referencePublicKeyBytes: pubKeySize,
+      referenceSignatureBytes: sigSize,
+      configuredPathMtuBytes: mtu,
+      assessmentType: 'algorithm-parameter-size reference only',
+      networkRiskStatus: 'NOT ASSESSED',
+      evidenceLimit: 'This page does not inspect a live TLS handshake, certificate chain, TLS record, TCP segmentation, IP headers, UDP datagrams, path MTU discovery, or packet captures. Parameter sizes alone cannot determine fragmentation or packet-loss risk.',
+      recommendedNextStep: 'Measure representative handshakes and certificate chains on the target network. Record negotiated groups, TLS handshake-message sizes, transport protocol, IP version, path MTU, packet captures, and observed retransmissions before making a network-risk decision.',
     };
 
     setReport(res);
@@ -123,7 +119,7 @@ export default function PQCMigrationPage() {
       
       <div style={{ maxWidth: '950px', margin: '20px auto', padding: '30px', background: '#161b22', border: '1px solid #30363d', borderRadius: '8px' }}>
         <span style={{ background: '#238636', color: '#fff', padding: '5px 10px', fontSize: '11px', borderRadius: '4px', fontWeight: 'bold' }}>
-          ZERO-SERVER DOM EXECUTION | NIST FIPS 203/204 & CBOM v1.5 READY
+          CLIENT-SIDE REFERENCE | NIST FIPS 203/204 PARAMETER SIZES
         </span>
         
         <h1 style={{ color: '#58a6ff', fontSize: '24px', borderBottom: '1px solid #30363d', paddingBottom: '10px', marginTop: '15px' }}>
@@ -131,7 +127,7 @@ export default function PQCMigrationPage() {
         </h1>
         
         <p style={{ color: '#8b949e', fontSize: '14px', marginBottom: '20px', lineHeight: '1.5' }}>
-          Independent <strong style={{ color: '#c9d1d9' }}>PQC Migration</strong> architecture by Ajay Salunkhe. Evaluate NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) packet expansion risks, MTU fragmentation limits, and export CycloneDX compliance reports without corporate gated forms.
+          Independent <strong style={{ color: '#c9d1d9' }}>PQC Migration</strong> architecture by Ajay Salunkhe. Review selected NIST FIPS 203 (ML-KEM) and FIPS 204 (ML-DSA) parameter sizes. This reference does not measure a live handshake or determine MTU, fragmentation, or packet-loss risk.
         </p>
 
         {/* Category 1 */}
@@ -157,14 +153,14 @@ export default function PQCMigrationPage() {
 
         {/* Category 2 */}
         <button onClick={() => toggleAccordion(1)} style={{ background: '#21262d', color: '#c9d1d9', cursor: 'pointer', padding: '14px', width: '100%', textAlign: 'left', border: '1px solid #30363d', borderRadius: '6px', fontSize: '15px', fontWeight: 'bold', marginTop: '10px', display: 'flex', justifyContent: 'space-between' }}>
-          <span>2. MTU Fragmentation & Network Risk Analyzer</span>
+          <span>2. Network Path MTU (Context Only)</span>
           <span>{openAccordion === 1 ? '-' : '+'}</span>
         </button>
         {openAccordion === 1 && (
           <div style={{ padding: '18px', background: '#0d1117', border: '1px solid #30363d', borderTop: 'none', borderRadius: '0 0 6px 6px' }}>
             <label style={{ display: 'block', marginBottom: '5px', color: '#8b949e', fontSize: '13px' }}>Network MTU Limit (Bytes):</label>
             <input type="number" value={mtu} onChange={(e) => setMtu(Number(e.target.value))} style={{ width: '100%', padding: '10px', background: '#0d1117', border: '1px solid #30363d', color: '#c9d1d9', borderRadius: '4px' }} />
-            <p style={{ fontSize: '12px', color: '#8b949e', marginTop: '5px' }}>Calculates transport-layer packet drop risks caused by large Post-Quantum public keys and signature chains.</p>
+            <p style={{ fontSize: '12px', color: '#8b949e', marginTop: '5px' }}>Enter a path MTU value for your notes. This value is not used to infer fragmentation; real risk requires packet-level measurement.</p>
           </div>
         )}
 
@@ -183,12 +179,12 @@ export default function PQCMigrationPage() {
 
         {/* Category 4 */}
         <button onClick={() => toggleAccordion(3)} style={{ background: '#21262d', color: '#c9d1d9', cursor: 'pointer', padding: '14px', width: '100%', textAlign: 'left', border: '1px solid #30363d', borderRadius: '6px', fontSize: '15px', fontWeight: 'bold', marginTop: '10px', display: 'flex', justifyContent: 'space-between' }}>
-          <span>4. One-Click CycloneDX CBOM JSON Exporter</span>
+          <span>4. Experimental CBOM-Style JSON Export</span>
           <span>{openAccordion === 3 ? '-' : '+'}</span>
         </button>
         {openAccordion === 3 && (
           <div style={{ padding: '18px', background: '#0d1117', border: '1px solid #30363d', borderTop: 'none', borderRadius: '0 0 6px 6px' }}>
-            <p style={{ fontSize: '12px', color: '#8b949e', marginBottom: '10px' }}>Generate machine-readable compliance inventories instantly for CISO and auditor review.</p>
+            <p style={{ fontSize: '12px', color: '#8b949e', marginBottom: '10px' }}>Exports the selected reference inputs as experimental JSON. Validate the file against the current CycloneDX CBOM schema before using it for compliance or audit purposes.</p>
             {report ? (
               <button onClick={downloadCBOM} style={{ width: '100%', padding: '10px', background: '#1f6feb', color: 'white', fontWeight: 'bold', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>
                 Download CycloneDX CBOM v1.5 JSON
